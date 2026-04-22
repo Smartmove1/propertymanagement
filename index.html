@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buildora Estates — Manage Your Property With Ease</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-mark">B</span>
+        <span class="logo-text">Buildora<em>Estates</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-cta">Get a Quote</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grain"></div>
+    <div class="hero-inner">
+      <div class="hero-content reveal-left">
+        <span class="hero-label">Welcome to Buildora</span>
+        <h1 class="hero-heading">Manage Your<br /><em>Property</em><br />With Ease</h1>
+        <p class="hero-sub">You'll have everything nearby — supermarkets, buses, stations, cinemas, theatres, the premier neighbourhood.</p>
+        <div class="hero-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="heroSearch" placeholder="Search location, property type..." />
+          <button class="btn-primary" onclick="handleSearch()">Get Started</button>
+        </div>
+        <div class="hero-badges">
+          <div class="badge"><i class="fa-solid fa-shield-halved"></i> Verified Listings</div>
+          <div class="badge"><i class="fa-solid fa-bolt"></i> Instant Booking</div>
+          <div class="badge"><i class="fa-solid fa-star"></i> Top Rated</div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal-right">
+        <div class="hero-img-wrap">
+          <img src="images/hero-house.jpg" alt="Modern luxury house" class="hero-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="hero-img-placeholder">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <div class="hero-tag tag-1">
+            <i class="fa-solid fa-location-dot"></i>
+            Palm View Villas
+          </div>
+          <div class="hero-tag tag-2">
+            <i class="fa-solid fa-tag"></i>
+            From $189/night
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how">
+    <div class="container">
+      <div class="section-label reveal">Three steps. Three minutes.</div>
+      <h2 class="section-heading reveal">Everything Should<br />Be This Easy.</h2>
+
+      <div class="steps-grid">
+        <div class="step-card reveal" data-delay="0">
+          <div class="step-icon">
+            <i class="fa-solid fa-clipboard-question"></i>
+          </div>
+          <div class="step-num">01</div>
+          <h3>Answer Questions</h3>
+          <p>Getting insured is as easy as answering a few short questions about your home and lifestyle.</p>
+        </div>
+        <div class="step-card reveal" data-delay="100">
+          <div class="step-icon">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </div>
+          <div class="step-num">02</div>
+          <h3>Select a Quote</h3>
+          <p>Choose your quote and apply online. No hassle, no paperwork, no application fees.</p>
+        </div>
+        <div class="step-card reveal" data-delay="200">
+          <div class="step-icon">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div class="step-num">03</div>
+          <h3>Get Registered</h3>
+          <p>Congratulations! You're complete. It feels this good. Start managing today.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RECENT PROJECTS ===== -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <div class="section-label reveal">Best projects of the year</div>
+          <h2 class="section-heading reveal">Our Recent Projects</h2>
+        </div>
+        <div class="project-controls">
+          <button class="proj-btn active" data-filter="all">All</button>
+          <button class="proj-btn" data-filter="villa">Villas</button>
+          <button class="proj-btn" data-filter="apartment">Apartments</button>
+          <button class="proj-btn" data-filter="commercial">Commercial</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <div class="project-card reveal" data-category="villa" data-delay="0">
+          <div class="project-img-wrap">
+            <img src="images/project-1.jpg" alt="Palm View Villas" onerror="this.parentElement.classList.add('no-img')" />
+            <div class="project-overlay">
+              <button class="btn-outline-light" onclick="openLightbox(0)">View Details</button>
+            </div>
+            <span class="proj-tag">Villa</span>
+          </div>
+          <div class="project-info">
+            <h3>Palm View Villas</h3>
+            <p class="proj-location"><i class="fa-solid fa-location-dot"></i> Al Barsha, Dubai</p>
+            <div class="proj-footer">
+              <span class="proj-price">From <strong>$189</strong>/night</span>
+              <div class="proj-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="apartment" data-delay="100">
+          <div class="project-img-wrap">
+            <img src="images/project-2.jpg" alt="Mykonos Damac Lagoons" onerror="this.parentElement.classList.add('no-img')" />
+            <div class="project-overlay">
+              <button class="btn-outline-light" onclick="openLightbox(1)">View Details</button>
+            </div>
+            <span class="proj-tag">Apartment</span>
+          </div>
+          <div class="project-info">
+            <h3>Mykonos Damac Lagoons</h3>
+            <p class="proj-location"><i class="fa-solid fa-location-dot"></i> Damac Hills, Dubai</p>
+            <div class="proj-footer">
+              <span class="proj-price">From <strong>$447</strong>/night</span>
+              <div class="proj-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="villa" data-delay="200">
+          <div class="project-img-wrap">
+            <img src="images/project-3.jpg" alt="Verdana 2 Residence" onerror="this.parentElement.classList.add('no-img')" />
+            <div class="project-overlay">
+              <button class="btn-outline-light" onclick="openLightbox(2)">View Details</button>
+            </div>
+            <span class="proj-tag">Villa</span>
+          </div>
+          <div class="project-info">
+            <h3>Verdana 2 Residence</h3>
+            <p class="proj-location"><i class="fa-solid fa-location-dot"></i> Continental Marina, Dubai</p>
+            <div class="proj-footer">
+              <span class="proj-price">From <strong>$231</strong>/night</span>
+              <div class="proj-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="commercial" data-delay="0">
+          <div class="project-img-wrap">
+            <img src="images/project-4.jpg" alt="Skyline Business Hub" onerror="this.parentElement.classList.add('no-img')" />
+            <div class="project-overlay">
+              <button class="btn-outline-light" onclick="openLightbox(3)">View Details</button>
+            </div>
+            <span class="proj-tag">Commercial</span>
+          </div>
+          <div class="project-info">
+            <h3>Skyline Business Hub</h3>
+            <p class="proj-location"><i class="fa-solid fa-location-dot"></i> Downtown, Dubai</p>
+            <div class="proj-footer">
+              <span class="proj-price">From <strong>$320</strong>/night</span>
+              <div class="proj-rating"><i class="fa-solid fa-star"></i> 4.6</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="apartment" data-delay="100">
+          <div class="project-img-wrap">
+            <img src="images/project-5.jpg" alt="Azure Heights" onerror="this.parentElement.classList.add('no-img')" />
+            <div class="project-overlay">
+              <button class="btn-outline-light" onclick="openLightbox(4)">View Details</button>
+            </div>
+            <span class="proj-tag">Apartment</span>
+          </div>
+          <div class="project-info">
+            <h3>Azure Heights</h3>
+            <p class="proj-location"><i class="fa-solid fa-location-dot"></i> JBR, Dubai</p>
+            <div class="proj-footer">
+              <span class="proj-price">From <strong>$275</strong>/night</span>
+              <div class="proj-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="villa" data-delay="200">
+          <div class="project-img-wrap">
+            <img src="images/project-6.jpg" alt="Coral Sands Estate" onerror="this.parentElement.classList.add('no-img')" />
+            <div class="project-overlay">
+              <button class="btn-outline-light" onclick="openLightbox(5)">View Details</button>
+            </div>
+            <span class="proj-tag">Villa</span>
+          </div>
+          <div class="project-info">
+            <h3>Coral Sands Estate</h3>
+            <p class="proj-location"><i class="fa-solid fa-location-dot"></i> Palm Jumeirah, Dubai</p>
+            <div class="proj-footer">
+              <span class="proj-price">From <strong>$560</strong>/night</span>
+              <div class="proj-rating"><i class="fa-solid fa-star"></i> 5.0</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT / SERVICES SPLIT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-col reveal-left">
+          <div class="about-img-wrap">
+            <img src="images/project-7.jpg" alt="Our team" onerror="this.parentElement.classList.add('no-img')" />
+            <div class="about-float-card">
+              <i class="fa-solid fa-trophy"></i>
+              <div>
+                <strong>Award Winning</strong>
+                <span>Best Real Estate 2024</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-content reveal-right">
+          <div class="section-label">Our best services</div>
+          <h2 class="section-heading">We Build<br />Smarter Living<br />Spaces</h2>
+          <p class="about-desc">We are a global, boutique real estate brokerage. In the United States, the transfer acquisition of real estate has always been a cumbersome process — we change that.</p>
+          <ul class="about-list">
+            <li><i class="fa-solid fa-circle-check"></i> Save an average of $350 per year</li>
+            <li><i class="fa-solid fa-circle-check"></i> File a claim in 3 minutes</li>
+            <li><i class="fa-solid fa-circle-check"></i> Easily manage your policy online</li>
+            <li><i class="fa-solid fa-circle-check"></i> Skip the fuss, long paperwork, and unnecessary calls</li>
+          </ul>
+          <div class="about-actions">
+            <a href="#contact" class="btn-primary">Start Today</a>
+            <a href="#projects" class="btn-ghost">View Projects</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal" data-delay="0">
+          <div class="stat-num" data-target="50">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Successful Projects</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item reveal" data-delay="100">
+          <div class="stat-num" data-target="10">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item reveal" data-delay="200">
+          <div class="stat-num" data-target="21">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Cities Worldwide</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item reveal" data-delay="300">
+          <div class="stat-num" data-target="98">0</div>
+          <div class="stat-plus">%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-label reveal">What we offer</div>
+      <h2 class="section-heading reveal">More Than You<br />Might Think</h2>
+
+      <div class="services-grid">
+        <div class="service-card reveal" data-delay="0">
+          <div class="service-icon">
+            <i class="fa-solid fa-house-circle-check"></i>
+          </div>
+          <h3>Property Management</h3>
+          <p>Full-service management for your residential and commercial properties, from tenant screening to maintenance.</p>
+          <a href="#" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal" data-delay="100">
+          <div class="service-icon">
+            <i class="fa-solid fa-handshake"></i>
+          </div>
+          <h3>Real Estate Brokerage</h3>
+          <p>Expert guidance through buying, selling and leasing properties with our boutique brokerage approach.</p>
+          <a href="#" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal" data-delay="200">
+          <div class="service-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3>Home Insurance</h3>
+          <p>Comprehensive coverage for your property — your home, your belongings, and your personal liability.</p>
+          <a href="#" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="service-card reveal" data-delay="300">
+          <div class="service-icon">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3>Investment Planning</h3>
+          <p>Strategic real estate investment advice to maximize your returns and grow your property portfolio.</p>
+          <a href="#" class="service-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG ===== -->
+  <section class="blog" id="blog">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <div class="section-label reveal">Latest insights</div>
+          <h2 class="section-heading reveal">Read Our Latest Blogs</h2>
+        </div>
+        <a href="#" class="btn-ghost reveal">View All Posts</a>
+      </div>
+
+      <div class="blog-grid">
+        <div class="blog-card reveal" data-delay="0">
+          <div class="blog-img-wrap">
+            <img src="images/project-8.jpg" alt="Real estate tips" onerror="this.parentElement.classList.add('no-img')" />
+            <span class="blog-cat">Real Estate</span>
+          </div>
+          <div class="blog-body">
+            <span class="blog-date">Apr 12, 2025</span>
+            <h3>How Did Our Property Events Perform This Quarter?</h3>
+            <p>Analysing the key events and market movements that defined real estate performance this quarter.</p>
+            <a href="#" class="service-link">Read more <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="blog-card reveal" data-delay="150">
+          <div class="blog-img-wrap">
+            <img src="images/project-2.jpg" alt="Investment advice" onerror="this.parentElement.classList.add('no-img')" />
+            <span class="blog-cat">Investment</span>
+          </div>
+          <div class="blog-body">
+            <span class="blog-date">Mar 28, 2025</span>
+            <h3>California Mansions with Above-Average Pricing</h3>
+            <p>A deep dive into California's luxury market and what drives the premium price tags on prime estates.</p>
+            <a href="#" class="service-link">Read more <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="blog-card reveal" data-delay="300">
+          <div class="blog-img-wrap">
+            <img src="images/project-3.jpg" alt="Market trends" onerror="this.parentElement.classList.add('no-img')" />
+            <span class="blog-cat">Market Trends</span>
+          </div>
+          <div class="blog-body">
+            <span class="blog-date">Mar 10, 2025</span>
+            <h3>We Sent 3 AI Proposals to Property Agents and Buyers</h3>
+            <p>We tested AI-generated proposals against human ones — the results were surprisingly nuanced.</p>
+            <a href="#" class="service-link">Read more <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter-card reveal">
+        <div class="newsletter-content">
+          <div class="section-label" style="color: var(--gold);">Stay Informed</div>
+          <h2>Subscribe Our Newsletter</h2>
+          <p>Get the latest properties, market news and exclusive deals delivered to your inbox.</p>
+        </div>
+        <div class="newsletter-form">
+          <div class="newsletter-input-wrap">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address" />
+          </div>
+          <button class="btn-primary" onclick="handleNewsletter()">Subscribe</button>
+        </div>
+        <div class="newsletter-toast" id="newsletterToast"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal-left">
+          <div class="section-label">Get in touch</div>
+          <h2 class="section-heading">Let's Start<br />a Conversation</h2>
+          <p>Whether you're looking to buy, sell, or invest — our team of experts are ready to guide you every step of the way.</p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <strong>Office Address</strong>
+                <span>Buildora Tower, Sheikh Zayed Rd, Dubai, UAE</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <strong>Phone Number</strong>
+                <span>+971 4 000 1234</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <strong>Email Address</strong>
+                <span>hello@buildoraestates.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal-right">
+          <form class="contact-form" id="contactForm" onsubmit="handleContact(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cName">Full Name</label>
+                <input type="text" id="cName" placeholder="John Doe" />
+                <span class="form-error" id="nameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="cEmail">Email Address</label>
+                <input type="email" id="cEmail" placeholder="john@example.com" />
+                <span class="form-error" id="emailError"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cSubject">Subject</label>
+              <input type="text" id="cSubject" placeholder="Property inquiry..." />
+            </div>
+            <div class="form-group">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" rows="5" placeholder="Tell us what you're looking for..."></textarea>
+              <span class="form-error" id="msgError"></span>
+            </div>
+            <button type="submit" class="btn-primary btn-full">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+            <div class="form-success" id="formSuccess"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-mark">B</span>
+            <span class="logo-text">Buildora<em>Estates</em></span>
+          </a>
+          <p>Your trusted partner in property management, real estate brokerage, and smarter living solutions worldwide.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Home</h4>
+          <ul>
+            <li><a href="#hero">Overview</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#stats">Our Numbers</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2025 Buildora Estates. All rights reserved.</span>
+        <span>Designed with precision.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="Property" />
+      </div>
+      <div class="lightbox-info" id="lightboxInfo"></div>
+    </div>
+  </div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="index.js"></script>
+</body>
+</html>
